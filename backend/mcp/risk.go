@@ -55,6 +55,9 @@ func classifySegment(seg string) RiskClass {
 	// Strip env assignments and sudo/nohup wrappers: "sudo rm -rf" is judged
 	// as "rm -rf"; "FOO=1 rm" likewise.
 	for isWrapper(head) || (strings.Contains(head, "=") && len(words) > 1) {
+		if len(words) <= 1 {
+			return RiskRead
+		}
 		words = words[1:]
 		head = strings.ToLower(words[0])
 	}
